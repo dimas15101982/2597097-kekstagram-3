@@ -36,7 +36,7 @@ const getComments = () => {
   });
 };
 
-const objectsOfPhotoDescription = () => Array.from({ length: MAX_VALUE }, (_, index) => {
+const getPhoto = Array.from({ length: MAX_VALUE }, (_, index) => {
   const id = index + 1;
   return {
     id,
@@ -47,4 +47,4 @@ const objectsOfPhotoDescription = () => Array.from({ length: MAX_VALUE }, (_, in
   };
 });
 
-export {objectsOfPhotoDescription};
+export {getPhoto};
