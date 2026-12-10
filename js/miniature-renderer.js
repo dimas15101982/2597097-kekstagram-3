@@ -1,12 +1,16 @@
-
+import { openBigPicture } from './full-size-renderer.js';
 
 const pictureTemplate = document.querySelector('#picture').content.querySelector('.picture');
 const picturesContainer = document.querySelector('.pictures');
-const templateFragment = document.createDocumentFragment();
+
 
 const renderPictures = (photos) => {
+  const templateFragment = document.createDocumentFragment();
   photos.forEach(({ url, description, comments, likes }) => {
     const picture = pictureTemplate.cloneNode(true);
+    picture.addEventListener('click', () => {
+      openBigPicture({ url, description, comments, likes });
+    });
     const pictureImg = picture.querySelector('.picture__img');
     pictureImg.src = url;
     pictureImg.alt = description;
@@ -19,4 +23,4 @@ const renderPictures = (photos) => {
   picturesContainer.append(templateFragment);
 };
 
-export {renderPictures};
+export { renderPictures };
